@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>ダーリン ピアノ練習</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <header>
+      <span class="title">🎹 ダーリン</span>
+      <div class="controls">
+        <button id="btn-right" class="mode-btn active">右手モード</button>
+        <button id="btn-left"  class="mode-btn">左手モード</button>
+        <button id="btn-start" class="action-btn start">▶ スタート</button>
+        <button id="btn-reset" class="action-btn reset" hidden>↺ リセット</button>
+      </div>
+    </header>
+
+    <div id="game-area">
+      <canvas id="game-canvas"></canvas>
+    </div>
+
+    <div id="keyboard-container">
+      <div id="keyboard"></div>
+    </div>
+  </div>
+
+  <div id="overlay">
+    <div id="overlay-text">MIDIファイルを読み込み中…</div>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,166 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  background: #0f172a;
+  color: #e2e8f0;
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  touch-action: none;
+}
+
+/* ── Layout ──────────────────────────────────────────────── */
+#app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 14px;
+  background: #1e293b;
+  border-bottom: 1px solid #334155;
+  flex-shrink: 0;
+  gap: 10px;
+  min-height: 46px;
+}
+
+.title {
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #f472b6;
+  white-space: nowrap;
+}
+
+.controls {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/* ── Buttons ─────────────────────────────────────────────── */
+.mode-btn {
+  padding: 5px 14px;
+  background: #1e3a5f;
+  color: #94a3b8;
+  border: 1px solid #334155;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: background 0.15s, color 0.15s;
+}
+.mode-btn.active {
+  background: #2563eb;
+  color: #fff;
+  border-color: #2563eb;
+}
+.mode-btn:hover:not(.active) { background: #1e40af; color: #cbd5e1; }
+
+.action-btn {
+  padding: 5px 18px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: bold;
+  transition: opacity 0.15s;
+}
+.action-btn:hover { opacity: 0.85; }
+.action-btn.start { background: #22c55e; color: #fff; }
+.action-btn.reset { background: #f97316; color: #fff; }
+
+/* ── Canvas area ─────────────────────────────────────────── */
+#game-area {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  background: #0f172a;
+}
+
+#game-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ── Keyboard ────────────────────────────────────────────── */
+#keyboard-container {
+  flex-shrink: 0;
+  background: #111827;
+  border-top: 2px solid #1e293b;
+}
+
+#keyboard {
+  position: relative;
+  height: 110px;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.key {
+  position: absolute;
+  top: 0;
+  cursor: pointer;
+  border-radius: 0 0 5px 5px;
+  transition: background 0.08s;
+}
+
+.white-key {
+  background: #f8fafc;
+  border: 1px solid #94a3b8;
+  border-top: none;
+  z-index: 1;
+}
+.white-key.active  { background: #bfdbfe; }
+.white-key.hit     { background: #fde68a; }
+.white-key.incoming { background: #bfdbfe; }
+
+.black-key {
+  background: #1e293b;
+  border: 1px solid #475569;
+  border-top: none;
+  z-index: 2;
+}
+.black-key.active  { background: #475569; }
+.black-key.hit     { background: #fbbf24; }
+.black-key.incoming { background: #3b82f6; }
+
+.key-label {
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.55rem;
+  color: #64748b;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+/* ── Overlay ─────────────────────────────────────────────── */
+#overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 23, 42, 0.88);
+  z-index: 100;
+}
+#overlay[hidden] { display: none; }
+
+#overlay-text {
+  padding: 24px 48px;
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  font-size: 1.1rem;
+  color: #e2e8f0;
+  text-align: center;
+}
